@@ -1,0 +1,18 @@
+@page "/"
+@layout LoginLayout
+
+<link href="css/login.css" rel="stylesheet" />
+
+<div class="login-container">
+    <div class="login-box">
+        <h1>Dissonance</h1>
+        <p>Connect with friends and the world around you on Dissonance.</p>
+        <button class="btn btn-primary" @onclick='() => Navigation.NavigateTo("authentication/login-dev")'>Log In</button>
+        <button class="btn btn-secondary" @onclick='() => Navigation.NavigateTo("authentication/register-dev")'>Create New Account</button>
+    </div>
+</div>
+
+@code {
+    [Inject]
+    private NavigationManager Navigation { get; set; }
+}

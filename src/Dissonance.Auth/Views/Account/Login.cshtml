@@ -1,0 +1,24 @@
+@*
+ * file: Dissonance.Auth/Views/Account/Login.cshtml
+ * description: The login page for the application.
+ * dependencies: Controllers/AccountController.cs
+ * created: 2025-08-29
+ *@
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h1>Login</h1>
+
+<form asp-action="Login" asp-route-returnurl="@ViewData["ReturnUrl"]" method="post">
+    <div class="form-group">
+        <label for="userName">Username</label>
+        <input type="text" id="userName" name="userName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Log in</button>
+</form>

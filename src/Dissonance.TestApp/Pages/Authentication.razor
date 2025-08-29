@@ -1,0 +1,50 @@
+@page "/authentication/{action}"
+@layout LoginLayout
+@attribute [AllowAnonymous]
+@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
+
+<link href="css/login.css" rel="stylesheet" />
+
+@if (Action == "login-dev")
+{
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Dissonance (Dev Login)</h1>
+            <input type="text" placeholder="Username" />
+            <input type="password" placeholder="Password" />
+            <button class="btn btn-primary">Log in</button>
+            <a href="#">Forgot password?</a>
+        </div>
+    </div>
+}
+else if (Action == "register-dev")
+{
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Dissonance (Dev Register)</h1>
+            <input type="text" placeholder="First name" />
+            <input type="text" placeholder="Last name" />
+            <input type="text" placeholder="Mobile number or email" />
+            <input type="password" placeholder="New password" />
+            <button class="btn btn-primary">Sign Up</button>
+        </div>
+    </div>
+}
+else if (Action == "login")
+{
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Dissonance</h1>
+            <RemoteAuthenticatorView Action="@Action" />
+        </div>
+    </div>
+}
+else
+{
+    <RemoteAuthenticatorView Action="@Action" />
+}
+
+
+@code{
+    [Parameter] public string Action { get; set; }
+}
